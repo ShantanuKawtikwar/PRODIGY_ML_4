@@ -1,4 +1,4 @@
-# PRODIGY_ML_4 - Hand Gesture Recognition
+# NeuralHand - Hand Gesture Recognition
 
 This repository combines two parts of the same project:
 
