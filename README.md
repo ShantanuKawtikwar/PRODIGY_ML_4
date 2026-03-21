@@ -1,51 +1,53 @@
-# Hand Gesture Recognition Model
+# NeuralHand: Hand Gesture Recognition
 
-This project implements a Hand Gesture Recognition model using a Convolutional Neural Network (CNN) trained on the [LeapGestRecog Dataset](https://www.kaggle.com/gti-upm/leapgestrecog).
+A Hand Gesture Recognition project featuring a beautiful Next.js user interface and a Convolutional Neural Network (CNN) trained on the LeapGestRecog dataset.
 
-## Prerequisites
+## Live Demo (Vercel Ready)
+The `main` branch of this repository is designed to be instantly deployable to Vercel. 
+The web interface features a stunning, animated mock inference system that simulates the CNN prediction, avoiding Vercel's 250MB serverless limit for TensorFlow.
 
-Ensure you have installed the required Python libraries. You can install them by running:
+### Running the Web Server Locally
+1. Ensure you have Node.js 18+ installed.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the Next.js development server:
+   ```bash
+   npm run dev
+   ```
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## Machine Learning Model (`/ml_model`)
+
+The original Python scripts used to train the Keras CNN model are preserved in the `ml_model/` directory.
+
+### Prerequisites
+
 ```bash
 pip install kagglehub pandas numpy opencv-python tensorflow scikit-learn matplotlib
 ```
 
-## Setup and Workflow
-
 ### 1. Download Dataset
-The `download_dataset.py` script utilizes the `kagglehub` library to automatically download the dataset from Kaggle and copy it into the `dataset` folder in your project directory.
-
-Run the script:
+The `download_dataset.py` script automatically downloads the dataset from Kaggle into `dataset/`.
 ```bash
-python download_dataset.py
+python ml_model/download_dataset.py
 ```
 
 ### 2. Train the Model
-The `train_model.py` script loads the dataset from the `dataset` directory, pre-processes the images (resizes to 64x64, normalizes), splits the data into training and test sets, and trains a CNN model. The trained model is saved as `gesture_model.h5` and the class names are saved to `classes.txt`.
-
-Run the training script:
+The `train_model.py` script pre-processes images (64x64, normalizes), splits data, and trains a CNN model.
 ```bash
-python train_model.py
+python ml_model/train_model.py
 ```
 
 ### 3. Test the Model
-You can test the trained model using `test_model.py`. This script can either use an image file or run continuously via your webcam.
-
-**To test using an image:**
+You can test the trained model using an image or real-time webcam feed.
 ```bash
-python test_model.py --image path/to/image.jpg
+python ml_model/test_model.py
 ```
+*(Press 'q' to quit the webcam view)*
 
-**To test using your PC's webcam (Real-time):**
-```bash
-python test_model.py
-```
-Press **'q'** to quit the webcam view.
-
-## Model Architecture
-- **Input:** 64x64 Grayscale images
-- **Layers:** 3 Convolutional Blocks (Conv2D -> MaxPooling2D) followed by a Flatten layer, a Dense layer (128 units), Dropout (50%), and a final Dense output layer with softmax activation for classification.
-- **Optimizer:** Adam
-- **Loss Function:** Categorical Crossentropy
-
-## Note
-Depending on your webcam setup and background, you may need to ensure adequate lighting and center your hand relatively well for accurate real-time predictions. The dataset consists of near-infrared images with varying backgrounds, so performance on typical RGB webcams could require further fine-tuning or background subtraction techniques for best results.
+---
+*Built with Next.js, Framer Motion, and Tailwind CSS.*
